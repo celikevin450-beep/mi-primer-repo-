@@ -1,0 +1,61 @@
+algoritmo controlAsistencia
+    //DECLARACIONES
+    dimension asistencias[10] como entero
+    definir suma, perfecta, masDe2Faltas, maxAsis, minAsis, estMax, estMin, faltas, i como entero
+    definir promedio, porcentajeGrupo como real
+
+    //CUERPO
+    suma <- 0
+    perfecta <- 0
+    masDe2Faltas <- 0
+
+    para i <- 0 hasta 9 con paso 1 hacer
+        repetir
+            escribir "Ingrese asistencias del estudiante ", i + 1, " (0 - 5): "
+            leer asistencias[i]
+            si asistencias[i] < 0 o asistencias[i] > 5 entonces
+                escribir "Error: las asistencias deben estar entre 0 y 5."
+            finsi
+        hasta que asistencias[i] >= 0 y asistencias[i] <= 5
+
+        suma <- suma + asistencias[i]
+
+        si asistencias[i] = 5 entonces
+            perfecta <- perfecta + 1
+        finsi
+
+        faltas <- 5 - asistencias[i]
+        si faltas > 2 entonces
+            masDe2Faltas <- masDe2Faltas + 1
+        finsi
+    finpara
+
+    promedio <- suma / 10
+    porcentajeGrupo <- (promedio / 5) * 100
+
+    maxAsis <- asistencias[0]
+    minAsis <- asistencias[0]
+    estMax <- 0
+    estMin <- 0
+
+    para i <- 1 hasta 9 con paso 1 hacer
+        si asistencias[i] > maxAsis entonces
+            maxAsis <- asistencias[i]
+            estMax <- i
+        finsi
+        si asistencias[i] < minAsis entonces
+            minAsis <- asistencias[i]
+            estMin <- i
+        finsi
+    finpara
+
+    escribir "Promedio de asistencia del grupo: ", promedio, " días (", porcentajeGrupo, "%)"
+    escribir "Estudiantes con asistencia perfecta (5): ", perfecta
+    escribir "Estudiantes que faltaron más de 2 días: ", masDe2Faltas
+    escribir "Mayor asistencia: Estudiante ", estMax + 1, " (", maxAsis, " días)"
+    escribir "Menor asistencia: Estudiante ", estMin + 1, " (", minAsis, " días)"
+
+    si porcentajeGrupo < 70 entonces
+        escribir "ALERTA: El promedio de asistencia del grupo es menor al 70%."
+    finsi
+finalgoritmo
