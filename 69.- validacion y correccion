@@ -1,0 +1,41 @@
+algoritmo validacionCorreccionDatos
+    //DECLARACIONES
+    dimension notas[10] como real
+    definir invalidasIniciales, totalCorrecciones, i como entero
+    definir suma, promedioFinal como real
+
+    //CUERPO
+    para i <- 0 hasta 9 con paso 1 hacer
+        escribir "Ingrese la nota ", i + 1, " (sin validación inicial): "
+        leer notas[i]
+    finpara
+
+    invalidasIniciales <- 0
+    totalCorrecciones <- 0
+
+    para i <- 0 hasta 9 con paso 1 hacer
+        si notas[i] < 0 o notas[i] > 10 entonces
+            invalidasIniciales <- invalidasIniciales + 1
+        finsi
+    finpara
+
+    escribir "Notas inválidas detectadas: ", invalidasIniciales
+
+    para i <- 0 hasta 9 con paso 1 hacer
+        mientras notas[i] < 0 o notas[i] > 10 hacer
+            escribir "Nota en posición ", i + 1, " inválida (", notas[i], "). Ingrese un valor entre 0 y 10: "
+            leer notas[i]
+            totalCorrecciones <- totalCorrecciones + 1
+        finmientras
+    finpara
+
+    suma <- 0
+    para i <- 0 hasta 9 con paso 1 hacer
+        suma <- suma + notas[i]
+    finpara
+
+    promedioFinal <- suma / 10
+
+    escribir "Promedio final corregido: ", promedioFinal
+    escribir "Total de correcciones (reingresos) realizadas: ", totalCorrecciones
+finalgoritmo
