@@ -1,0 +1,33 @@
+algoritmo busquedaEnArreglo
+    //DECLARACIONES
+    dimension numeros[12] como entero
+    definir buscado, contador, i como entero
+    definir porcentaje como real
+
+    //CUERPO
+    para i <- 0 hasta 11 con paso 1 hacer
+        escribir "Ingrese el número entero ", i + 1, ": "
+        leer numeros[i]
+    finpara
+
+    escribir "Ingrese el número a buscar: "
+    leer buscado
+
+    contador <- 0
+    escribir "--- Resultado de la búsqueda ---"
+    para i <- 0 hasta 11 con paso 1 hacer
+        si numeros[i] = buscado entonces
+            contador <- contador + 1
+            escribir "Encontrado en la posición ", i + 1
+        finsi
+    finpara
+
+    si contador = 0 entonces
+        escribir "El número ", buscado, " no existe en el arreglo."
+        escribir "Porcentaje de aparición: 0%"
+    sino
+        porcentaje <- (contador / 12) * 100
+        escribir "Total de apariciones: ", contador
+        escribir "Porcentaje de aparición: ", porcentaje, "%"
+    finsi
+finalgoritmo
