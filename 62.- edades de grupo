@@ -1,0 +1,59 @@
+algoritmo registroEdades
+    //DECLARACIONES
+    dimension edades[20] como entero
+    definir suma, menores18, entre18y25, mayores25 como entero
+    definir moda, maxFrecuencia, frecuencia, i, j como entero
+    definir promedio como real
+
+    //CUERPO
+    suma <- 0
+    menores18 <- 0
+    entre18y25 <- 0
+    mayores25 <- 0
+
+    para i <- 0 hasta 19 con paso 1 hacer
+        repetir
+            escribir "Ingrese la edad del estudiante ", i + 1, " (15 - 40): "
+            leer edades[i]
+            si edades[i] < 15 o edades[i] > 40 entonces
+                escribir "Error: la edad debe estar entre 15 y 40 años."
+            finsi
+        hasta que edades[i] >= 15 y edades[i] <= 40
+
+        suma <- suma + edades[i]
+
+        si edades[i] < 18 entonces
+            menores18 <- menores18 + 1
+        sino
+            si edades[i] <= 25 entonces
+                entre18y25 <- entre18y25 + 1
+            sino
+                mayores25 <- mayores25 + 1
+            finsi
+        finsi
+    finpara
+
+    promedio <- suma / 20
+
+    moda <- edades[0]
+    maxFrecuencia <- 0
+    para i <- 0 hasta 19 con paso 1 hacer
+        frecuencia <- 0
+        para j <- 0 hasta 19 con paso 1 hacer
+            si edades[j] = edades[i] entonces
+                frecuencia <- frecuencia + 1
+            finsi
+        finpara
+        si frecuencia > maxFrecuencia entonces
+            maxFrecuencia <- frecuencia
+            moda <- edades[i]
+        finsi
+    finpara
+
+    escribir "Edad promedio: ", promedio, " años"
+    escribir "Edad más frecuente (moda): ", moda, " años (", maxFrecuencia, " repeticiones)"
+    escribir "--- Resumen por rangos de edad ---"
+    escribir "Menores de 18 años: ", menores18
+    escribir "Entre 18 y 25 años: ", entre18y25
+    escribir "Mayores de 25 años: ", mayores25
+finalgoritmo
