@@ -1,0 +1,65 @@
+algoritmo estadisticasGrupo
+    //DECLARACIONES
+    dimension notas[10] como real
+    definir suma, promedio, notaMax, notaMin, rango, pctAprobacion como real
+    definir aprobados, reprobados, i como entero
+    definir rendimiento como cadena
+
+    //CUERPO
+    suma <- 0
+    aprobados <- 0
+    reprobados <- 0
+
+    para i <- 0 hasta 9 con paso 1 hacer
+        repetir
+            escribir "Ingrese la nota del estudiante ", i + 1, " (0 - 10): "
+            leer notas[i]
+            si notas[i] < 0 o notas[i] > 10 entonces
+                escribir "Error: la nota debe estar entre 0 y 10."
+            finsi
+        hasta que notas[i] >= 0 y notas[i] <= 10
+
+        suma <- suma + notas[i]
+        si notas[i] >= 7 entonces
+            aprobados <- aprobados + 1
+        sino
+            reprobados <- reprobados + 1
+        finsi
+    finpara
+
+    promedio <- suma / 10
+    notaMax <- notas[0]
+    notaMin <- notas[0]
+
+    para i <- 1 hasta 9 con paso 1 hacer
+        si notas[i] > notaMax entonces
+            notaMax <- notas[i]
+        finsi
+        si notas[i] < notaMin entonces
+            notaMin <- notas[i]
+        finsi
+    finpara
+
+    rango <- notaMax - notaMin
+    pctAprobacion <- (aprobados / 10) * 100
+
+    si pctAprobacion > 80 entonces
+        rendimiento <- "Alto"
+    sino
+        si pctAprobacion >= 50 entonces
+            rendimiento <- "Medio"
+        sino
+            rendimiento <- "Bajo"
+        finsi
+    finsi
+
+    escribir "====== RESUMEN ESTADÍSTICO ======"
+    escribir "Promedio del grupo: ", promedio
+    escribir "Nota máxima: ", notaMax
+    escribir "Nota mínima: ", notaMin
+    escribir "Rango (máx - mín): ", rango
+    escribir "Aprobados (>= 7): ", aprobados
+    escribir "Reprobados (< 7): ", reprobados
+    escribir "Porcentaje de aprobación: ", pctAprobacion, "%"
+    escribir "Rendimiento del grupo: ", rendimiento
+finalgoritmo
