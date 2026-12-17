@@ -1,0 +1,51 @@
+algoritmo numerosPrimosArreglo
+    //DECLARACIONES
+    dimension numeros[10] como entero
+    definir cantPrimos, sumaPrimos, d, i como entero
+    definir esPrimo como logico
+
+    //CUERPO
+    cantPrimos <- 0
+    sumaPrimos <- 0
+
+    para i <- 0 hasta 9 con paso 1 hacer
+        repetir
+            escribir "Ingrese el número entero positivo ", i + 1, ": "
+            leer numeros[i]
+            si numeros[i] <= 0 entonces
+                escribir "Error: debe ingresar un entero positivo (> 0)."
+            finsi
+        hasta que numeros[i] > 0
+    finpara
+
+    escribir "--- Números primos encontrados ---"
+    para i <- 0 hasta 9 con paso 1 hacer
+        si numeros[i] <= 1 entonces
+            esPrimo <- falso
+        sino
+            esPrimo <- verdadero
+            d <- 2
+            mientras d * d <= numeros[i] y esPrimo hacer
+                si numeros[i] mod d = 0 entonces
+                    esPrimo <- falso
+                finsi
+                d <- d + 1
+            finmientras
+        finsi
+
+        si esPrimo entonces
+            escribir "Número primo: ", numeros[i], " (posición ", i + 1, ")"
+            cantPrimos <- cantPrimos + 1
+            sumaPrimos <- sumaPrimos + numeros[i]
+        finsi
+    finpara
+
+    escribir "Cantidad total de números primos: ", cantPrimos
+    escribir "Suma de los números primos: ", sumaPrimos
+
+    si cantPrimos > 5 entonces
+        escribir "La mayoría del arreglo son números primos."
+    sino
+        escribir "La mayoría del arreglo NO son números primos."
+    finsi
+finalgoritmo
