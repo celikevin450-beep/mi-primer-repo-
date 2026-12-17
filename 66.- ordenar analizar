@@ -1,0 +1,42 @@
+algoritmo ordenarAnalizarNotas
+    //DECLARACIONES
+    dimension notas[8] como real
+    definir temp, mediana, minima, maxima, diferencia como real
+    definir i, j como entero
+
+    //CUERPO
+    para i <- 0 hasta 7 con paso 1 hacer
+        repetir
+            escribir "Ingrese la nota ", i + 1, " (0 - 10): "
+            leer notas[i]
+            si notas[i] < 0 o notas[i] > 10 entonces
+                escribir "Error: la nota debe estar entre 0 y 10."
+            finsi
+        hasta que notas[i] >= 0 y notas[i] <= 10
+    finpara
+
+    para i <- 0 hasta 6 con paso 1 hacer
+        para j <- 0 hasta 6 - i con paso 1 hacer
+            si notas[j] > notas[j + 1] entonces
+                temp <- notas[j]
+                notas[j] <- notas[j + 1]
+                notas[j + 1] <- temp
+            finsi
+        finpara
+    finpara
+
+    escribir "Notas ordenadas de menor a mayor:"
+    para i <- 0 hasta 7 con paso 1 hacer
+        escribir notas[i]
+    finpara
+
+    mediana <- (notas[3] + notas[4]) / 2
+    minima <- notas[0]
+    maxima <- notas[7]
+    diferencia <- maxima - minima
+
+    escribir "Mediana: ", mediana
+    escribir "Nota más baja: ", minima
+    escribir "Nota más alta: ", maxima
+    escribir "Diferencia (rango): ", diferencia
+finalgoritmo
