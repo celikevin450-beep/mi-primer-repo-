@@ -1,0 +1,52 @@
+algoritmo gastosTransporte
+    //DECLARACIONES
+    dimension gastos[7] como real
+    definir total, promedio, mayor, menor como real
+    definir diaMayor, diaMenor, diasSobrePromedio, i como entero
+
+    //CUERPO
+    total <- 0
+
+    para i <- 0 hasta 6 con paso 1 hacer
+        repetir
+            escribir "Ingrese el gasto del día ", i + 1, " ($): "
+            leer gastos[i]
+            si gastos[i] < 0 entonces
+                escribir "Error: el gasto no puede ser negativo."
+            finsi
+        hasta que gastos[i] >= 0
+
+        total <- total + gastos[i]
+    finpara
+
+    promedio <- total / 7
+    mayor <- gastos[0]
+    menor <- gastos[0]
+    diaMayor <- 0
+    diaMenor <- 0
+    diasSobrePromedio <- 0
+
+    para i <- 0 hasta 6 con paso 1 hacer
+        si gastos[i] > mayor entonces
+            mayor <- gastos[i]
+            diaMayor <- i
+        finsi
+        si gastos[i] < menor entonces
+            menor <- gastos[i]
+            diaMenor <- i
+        finsi
+        si gastos[i] > promedio entonces
+            diasSobrePromedio <- diasSobrePromedio + 1
+        finsi
+    finpara
+
+    escribir "Total semanal: $", total
+    escribir "Promedio diario: $", promedio
+    escribir "Mayor gasto: día ", diaMayor + 1, " ($", mayor, ")"
+    escribir "Menor gasto: día ", diaMenor + 1, " ($", menor, ")"
+    escribir "Días con gasto superior al promedio: ", diasSobrePromedio
+
+    si total > 20 entonces
+        escribir "Recomendación: Tu gasto superó $20. Considera usar rutas integradas, caminar tramos cortos o compartir transporte."
+    finsi
+finalgoritmo
