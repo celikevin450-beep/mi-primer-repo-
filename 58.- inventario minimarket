@@ -1,0 +1,59 @@
+algoritmo controlInventario
+    //DECLARACIONES
+    dimension stock[8] como entero
+    definir totalStock, stockBajo, maxStock, minStock, posMax, posMin, i como entero
+    definir promedio como real
+
+    //CUERPO
+    totalStock <- 0
+    stockBajo <- 0
+
+    para i <- 0 hasta 7 con paso 1 hacer
+        repetir
+            escribir "Ingrese el stock del producto ", i + 1, ": "
+            leer stock[i]
+            si stock[i] < 0 entonces
+                escribir "Error: el stock debe ser mayor o igual a 0."
+            finsi
+        hasta que stock[i] >= 0
+
+        totalStock <- totalStock + stock[i]
+        si stock[i] < 5 entonces
+            stockBajo <- stockBajo + 1
+        finsi
+    finpara
+
+    promedio <- totalStock / 8
+    maxStock <- stock[0]
+    minStock <- stock[0]
+    posMax <- 0
+    posMin <- 0
+
+    para i <- 1 hasta 7 con paso 1 hacer
+        si stock[i] > maxStock entonces
+            maxStock <- stock[i]
+            posMax <- i
+        finsi
+        si stock[i] < minStock entonces
+            minStock <- stock[i]
+            posMin <- i
+        finsi
+    finpara
+
+    escribir "Stock total: ", totalStock, " unidades"
+    escribir "Promedio por producto: ", promedio, " unidades"
+    escribir "Productos con stock bajo (< 5): ", stockBajo
+    escribir "Mayor stock: Producto ", posMax + 1, " (", maxStock, " unidades)"
+    escribir "Menor stock: Producto ", posMin + 1, " (", minStock, " unidades)"
+
+    escribir "--- Productos que necesitan reposición (stock < 5) ---"
+    si stockBajo = 0 entonces
+        escribir "Ningún producto requiere reposición."
+    sino
+        para i <- 0 hasta 7 con paso 1 hacer
+            si stock[i] < 5 entonces
+                escribir "Producto ", i + 1, " -> ", stock[i], " unidades"
+            finsi
+        finpara
+    finsi
+finalgoritmo
