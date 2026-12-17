@@ -1,0 +1,59 @@
+algoritmo examenRecuperacion
+    //DECLARACIONES
+    dimension notas[15] como real
+    definir sumaInicial, promedioInicial, nuevaNota, sumaFinal, promedioFinal como real
+    definir cantRecuperan, aprobadosFinal, i como entero
+
+    //CUERPO
+    sumaInicial <- 0
+    cantRecuperan <- 0
+
+    para i <- 0 hasta 14 con paso 1 hacer
+        repetir
+            escribir "Ingrese la nota inicial del estudiante ", i + 1, " (0 - 10): "
+            leer notas[i]
+            si notas[i] < 0 o notas[i] > 10 entonces
+                escribir "Error: la nota debe estar entre 0 y 10."
+            finsi
+        hasta que notas[i] >= 0 y notas[i] <= 10
+
+        sumaInicial <- sumaInicial + notas[i]
+        si notas[i] < 7 entonces
+            cantRecuperan <- cantRecuperan + 1
+        finsi
+    finpara
+
+    promedioInicial <- sumaInicial / 15
+    escribir "Promedio inicial: ", promedioInicial
+    escribir "Estudiantes que deben recuperación (< 7): ", cantRecuperan
+
+    para i <- 0 hasta 14 con paso 1 hacer
+        si notas[i] < 7 entonces
+            repetir
+                escribir "Estudiante ", i + 1, " (nota actual ", notas[i], ") - Ingrese nota de recuperación (0 - 10): "
+                leer nuevaNota
+                si nuevaNota < 0 o nuevaNota > 10 entonces
+                    escribir "Error: la nota debe estar entre 0 y 10."
+                finsi
+            hasta que nuevaNota >= 0 y nuevaNota <= 10
+
+            si nuevaNota > notas[i] entonces
+                notas[i] <- nuevaNota
+            finsi
+        finsi
+    finpara
+
+    sumaFinal <- 0
+    aprobadosFinal <- 0
+    para i <- 0 hasta 14 con paso 1 hacer
+        sumaFinal <- sumaFinal + notas[i]
+        si notas[i] >= 7 entonces
+            aprobadosFinal <- aprobadosFinal + 1
+        finsi
+    finpara
+
+    promedioFinal <- sumaFinal / 15
+
+    escribir "Promedio final: ", promedioFinal
+    escribir "Total de aprobados después de recuperación: ", aprobadosFinal
+finalgoritmo
