@@ -1,0 +1,52 @@
+algoritmo temperaturasLoja
+    //DECLARACIONES
+    dimension temperaturas[10] como real
+    definir suma, promedio, tempMax, tempMin como real
+    definir diaMax, diaMin, diasCalurosos, i como entero
+
+    //CUERPO
+    suma <- 0
+    diasCalurosos <- 0
+
+    para i <- 0 hasta 9 con paso 1 hacer
+        escribir "Ingrese la temperatura máxima del día ", i + 1, " (°C): "
+        leer temperaturas[i]
+        suma <- suma + temperaturas[i]
+
+        si temperaturas[i] > 25 entonces
+            diasCalurosos <- diasCalurosos + 1
+        finsi
+    finpara
+
+    promedio <- suma / 10
+    tempMax <- temperaturas[0]
+    tempMin <- temperaturas[0]
+    diaMax <- 0
+    diaMin <- 0
+
+    para i <- 1 hasta 9 con paso 1 hacer
+        si temperaturas[i] > tempMax entonces
+            tempMax <- temperaturas[i]
+            diaMax <- i
+        finsi
+        si temperaturas[i] < tempMin entonces
+            tempMin <- temperaturas[i]
+            diaMin <- i
+        finsi
+    finpara
+
+    escribir "Temperatura promedio: ", promedio, " °C"
+    escribir "Temperatura más alta: ", tempMax, " °C (día ", diaMax + 1, ")"
+    escribir "Temperatura más baja: ", tempMin, " °C (día ", diaMin + 1, ")"
+    escribir "Días con temperatura superior a 25 °C: ", diasCalurosos
+
+    si promedio > 25 entonces
+        escribir "Clima del período: Caluroso"
+    sino
+        si promedio >= 20 entonces
+            escribir "Clima del período: Templado"
+        sino
+            escribir "Clima del período: Fresco"
+        finsi
+    finsi
+finalgoritmo
