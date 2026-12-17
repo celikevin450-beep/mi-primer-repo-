@@ -1,0 +1,44 @@
+algoritmo preciosConDescuento
+    //DECLARACIONES
+    dimension preciosOrig[7] como real
+    dimension preciosFinal[7] como real
+    definir totalOrig, totalFinal, ahorro como real
+    definir conDescuento, i como entero
+
+    //CUERPO
+    totalOrig <- 0
+    totalFinal <- 0
+    conDescuento <- 0
+
+    para i <- 0 hasta 6 con paso 1 hacer
+        repetir
+            escribir "Ingrese el precio del producto ", i + 1, " ($): "
+            leer preciosOrig[i]
+            si preciosOrig[i] < 0 entonces
+                escribir "Error: el precio no puede ser negativo."
+            finsi
+        hasta que preciosOrig[i] >= 0
+
+        si preciosOrig[i] > 15 entonces
+            preciosFinal[i] <- preciosOrig[i] * 0.90
+            conDescuento <- conDescuento + 1
+        sino
+            preciosFinal[i] <- preciosOrig[i]
+        finsi
+
+        totalOrig <- totalOrig + preciosOrig[i]
+        totalFinal <- totalFinal + preciosFinal[i]
+    finpara
+
+    ahorro <- totalOrig - totalFinal
+
+    escribir "--- Detalle de precios ---"
+    para i <- 0 hasta 6 con paso 1 hacer
+        escribir "Producto ", i + 1, ": Original $", preciosOrig[i], " -> Final $", preciosFinal[i]
+    finpara
+
+    escribir "Total original: $", totalOrig
+    escribir "Total con descuentos: $", totalFinal
+    escribir "Productos con descuento: ", conDescuento
+    escribir "Ahorro total obtenido: $", ahorro
+finalgoritmo
