@@ -1,0 +1,51 @@
+algoritmo analisisVentas
+    //DECLARACIONES
+    dimension ventas[6] como real
+    definir total, promedio, maxVenta, minVenta, porcentajeMeta como real
+    definir diaMax, diaMin, diasMeta, i como entero
+
+    //CUERPO
+    total <- 0
+    diasMeta <- 0
+
+    para i <- 0 hasta 5 con paso 1 hacer
+        repetir
+            escribir "Ingrese las ventas del día ", i + 1, " ($): "
+            leer ventas[i]
+            si ventas[i] < 0 entonces
+                escribir "Error: la venta no puede ser negativa."
+            finsi
+        hasta que ventas[i] >= 0
+
+        total <- total + ventas[i]
+        si ventas[i] > 100 entonces
+            diasMeta <- diasMeta + 1
+        finsi
+    finpara
+
+    promedio <- total / 6
+    maxVenta <- ventas[0]
+    minVenta <- ventas[0]
+    diaMax <- 0
+    diaMin <- 0
+
+    para i <- 1 hasta 5 con paso 1 hacer
+        si ventas[i] > maxVenta entonces
+            maxVenta <- ventas[i]
+            diaMax <- i
+        finsi
+        si ventas[i] < minVenta entonces
+            minVenta <- ventas[i]
+            diaMin <- i
+        finsi
+    finpara
+
+    porcentajeMeta <- (diasMeta / 6) * 100
+
+    escribir "Total de ventas: $", total
+    escribir "Promedio diario: $", promedio
+    escribir "Día de mayor venta: día ", diaMax + 1, " ($", maxVenta, ")"
+    escribir "Día de menor venta: día ", diaMin + 1, " ($", minVenta, ")"
+    escribir "Días que superaron $100: ", diasMeta
+    escribir "Porcentaje de días que superaron la meta ($100): ", porcentajeMeta, "%"
+finalgoritmo
