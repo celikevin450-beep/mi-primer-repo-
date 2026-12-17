@@ -1,0 +1,42 @@
+algoritmo promedioMovil
+    //DECLARACIONES
+    dimension temperaturas[9] como real
+    dimension promMoviles[7] como real
+    definir sumaGeneral, promedioGeneral, maxMovil como real
+    definir posMaxMovil, sobrePromedio, i como entero
+
+    //CUERPO
+    sumaGeneral <- 0
+
+    para i <- 0 hasta 8 con paso 1 hacer
+        escribir "Ingrese la temperatura del día ", i + 1, " (°C): "
+        leer temperaturas[i]
+        sumaGeneral <- sumaGeneral + temperaturas[i]
+    finpara
+
+    promedioGeneral <- sumaGeneral / 9
+
+    escribir "--- Promedios móviles (3 días consecutivos) ---"
+    para i <- 0 hasta 6 con paso 1 hacer
+        promMoviles[i] <- (temperaturas[i] + temperaturas[i + 1] + temperaturas[i + 2]) / 3
+        escribir "Días ", i + 1, "-", i + 2, "-", i + 3, ": ", promMoviles[i], " °C"
+    finpara
+
+    maxMovil <- promMoviles[0]
+    posMaxMovil <- 0
+    sobrePromedio <- 0
+
+    para i <- 0 hasta 6 con paso 1 hacer
+        si promMoviles[i] > maxMovil entonces
+            maxMovil <- promMoviles[i]
+            posMaxMovil <- i
+        finsi
+        si promMoviles[i] > promedioGeneral entonces
+            sobrePromedio <- sobrePromedio + 1
+        finsi
+    finpara
+
+    escribir "Promedio móvil más alto: ", maxMovil, " °C (días ", posMaxMovil + 1, "-", posMaxMovil + 2, "-", posMaxMovil + 3, ")"
+    escribir "Promedio general de las 9 temperaturas: ", promedioGeneral, " °C"
+    escribir "Promedios móviles que superaron el promedio general: ", sobrePromedio
+finalgoritmo
